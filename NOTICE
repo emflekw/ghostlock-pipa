@@ -1,0 +1,124 @@
+GhostLock Pipa — CVE-2026-43499 on Xiaomi Pad 6 (pipa)
+Copyright (C) 2026 某亚瑟
+
+This project is licensed under the GNU General Public License, version 2.
+The full license text is in the LICENSE file at the root of this repository.
+
+This NOTICE file records the provenance of the components combined here, and
+the additional upstream licenses that apply to some of them. It does not
+modify the LICENSE.
+
+
+==============================================================================
+1. Component inventory
+==============================================================================
+
+  pipa/gl12_pipa.c
+      Port of the GhostLock exploit to Xiaomi Pad 6 (pipa), derived from
+      tools/alioth/exploit/gl12.c (GPL-2.0), which derives from
+      Repobor/ghostlock-cve-2026-43499-4.19-thyme (GPL-2.0), which derives
+      from ccp-p/ghostlock-cve-2026-43499-4.19-k40 and
+      IonStack/CVE-2026-43499 (Apache-2.0). Distributed under GPL-2.0.
+
+  pipa/stackprobe_pipa.c
+      Pipa port of the read-only kernel stack geometry probe (GPL-2.0).
+
+  pipa/samptest.c
+      Perf sampling test helper used while developing the pipa offsets.
+
+  pipa/target_pipa.h
+      Image and struct offsets for pipa OS2.0.6.0.UMZRUXM, with provenance
+      notes and disassembly evidence (GPL-2.0).
+
+  pipa/lkm/  (compat/, overrides/, patches/, mod_glue.c, build.sh,
+              check-exports.sh)
+      Original 4.19 adaptation work of this repository (GPL-2.0).
+
+  pipa/lkm/kernelsu-pipa.ko
+      Compiled binary combining the 4.19 adaptation above with upstream
+      SukiSU-Nova kernel sources. Because it is linked against GPL-2.0
+      kernel headers and loaded into a GPL-2.0 kernel, the combined work is
+      distributed under GPL-2.0. The SukiSU-Nova portions retain
+      GPL-3.0-or-later.
+
+  pipa/ksu-setup-app.sh, pipa/ksu-setup-pipa.sh
+      Post-load setup scripts for SukiSU Nova (GPL-2.0).
+
+  pipa/android/
+      GhostLock Pipa Android app (GPL-2.0), using the Shizuku API and
+      ShizukuProvider (Apache-2.0).
+
+  pipa/apk/ghostlock-pipa-1.0.apk
+      Prebuilt APK packaging the files above. It also embeds the official
+      SukiSU-Nova manager APK (com.sukisu.nova, v3.0.0, versionCode 35000)
+      as an optional fallback when the manager is not already installed.
+
+  kernel.config
+      Kernel configuration of the target device, GPL-2.0.
+
+
+==============================================================================
+2. Upstream projects
+==============================================================================
+
+  IonStack/CVE-2026-43499
+      Original PoC for kernel 6.x, Apache License 2.0.
+      https://github.com/IonStack/CVE-2026-43499
+
+  ccp-p/ghostlock-cve-2026-43499-4.19-k40
+      First 4.19 port, Apache License 2.0.
+      https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40
+
+  Repobor/ghostlock-cve-2026-43499-4.19-thyme
+      Perf side-channel route and SukiSU 4.19 adaptation, GPL-2.0.
+      https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme
+
+  mouyase/ghostlock-cve-2026-43499-4.19-alioth
+      Direct upstream of the pipa exploit port, GPL-2.0.
+      https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth
+
+  SukiSU-Nova/SukiSU-Nova
+      Kernel module upstream (tag v3.0.0) and manager APK,
+      GPL-3.0-or-later.
+      https://github.com/SukiSU-Nova/SukiSU-Nova
+
+  tiann/KernelSU
+      Upstream of SukiSU. GPL-2.0 for the kernel portion.
+      https://github.com/tiann/KernelSU
+
+  aosp-mirror/kernel_common
+      Used only to obtain SELinux headers when rebuilding the module.
+      Branch deprecated/android-4.19-stable, GPL-2.0.
+      https://github.com/aosp-mirror/kernel_common
+
+  RikkaApps/Shizuku API
+      Used by the Android app, Apache-2.0.
+      https://github.com/RikkaApps/Shizuku-API
+
+
+==============================================================================
+3. Materials NOT included in this repository
+==============================================================================
+
+  SukiSU-Nova kernel sources
+      Required only to rebuild pipa/lkm/kernelsu-pipa.ko. A prebuilt module
+      is shipped, so users who do not need to rebuild never fetch this.
+        git clone --depth 1 --branch v3.0.0 \
+            https://github.com/SukiSU-Nova/SukiSU-Nova.git
+
+  Device firmware / kernel image / kheaders / kallsyms dumps
+      Not redistributed. Only needed to recalibrate offsets for a different
+      firmware version or to rebuild and verify the module; the values for
+      the supported build are already recorded.
+
+  Downloaded build toolchains and third-party reference checkouts
+      Kept locally under ignored directories (.tmp/, tools/, fw/).
+
+
+==============================================================================
+4. Trademarks
+==============================================================================
+
+  "Xiaomi", "Redmi", "Pad", "HyperOS", "Qualcomm", "Snapdragon", "Android"
+  and other marks are the property of their respective owners. This project
+  is not affiliated with, endorsed by, or supported by any of them.

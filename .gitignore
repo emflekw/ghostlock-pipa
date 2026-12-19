@@ -1,0 +1,16 @@
+# Local build caches, toolchains, logs and screenshots
+.tmp/
+
+# Downloaded firmware / kernel images (large, not redistributed)
+fw/
+
+# Third-party reference checkouts and virtualenvs
+tools/
+
+# LKM intermediate build tree
+pipa/lkm/out/
+
+# Build leftovers
+.DS_Store
+*.log
+*.idsig
