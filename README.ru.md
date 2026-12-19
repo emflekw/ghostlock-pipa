@@ -270,6 +270,110 @@ bash pipa/lkm/check-exports.sh pipa/lkm/kernelsu-pipa.ko .tmp/pipa_kallsyms.txt
 `pipa/gl12`, `pipa/samptest` и `pipa/stackprobe` — статически слинкованные
 aarch64-бинарники; исходники лежат рядом. Готовые бинарники уже в репозитории.
 
+## Портирование на другую прошивку (с помощью ИИ)
+
+Готовые смещения привязаны к `OS2.0.6.0.UMZRUXM` (RU). Чтобы адаптировать
+GhostLock Pipa к другой сборке прошивки на том же **Xiaomi Pad 6 (`pipa`)**,
+профиль смещений и геометрию стека нужно заново вывести из образа ядра этой
+сборки и затем проверить на устройстве. Это reverse-engineering: ИИ-ассистент
+ускоряет работу, но не заменяет проверку, а ошибка в смещении может вызвать
+kernel panic или перезагрузку планшета.
+
+### Что понадобится
+
+* собственный Xiaomi Pad 6 (`pipa`) с включённой USB-отладкой, подключённый к
+  компьютеру и видимый в `adb devices`;
+* запущенный Shizuku `13.6.0` (для read-only проб);
+* **точно та же** OTA / загрузочный образ, что установлен на планшете (тот же
+  регион и номер сборки), и способ извлечь из него ядро `Image` (например,
+  `payload-dumper-go` для `payload.bin`);
+* проект и ИИ-ассистент с доступом к файлам: coding-агент с терминалом на
+  компьютере либо чат, куда вы загрузите архив репозитория и образ ядра.
+
+### Шаги
+
+1. **Определите прошивку.** Зафиксируйте, что реально работает на устройстве:
+
+   ```bash
+   adb shell 'uname -a; getprop ro.build.display.id; getprop ro.build.version.incremental; getprop ro.product.device'
+   ```
+
+   Баннер ядра и номер сборки должны совпадать с образом, который вы будете
+   анализировать; не используйте образ другой сборки или региона.
+
+2. **Извлеките образ ядра.** Скачайте OTA, подходящую под эти значения,
+   достаньте ядро раздела `boot` из `payload.bin` и при необходимости
+   распакуйте его в сырой arm64 `Image`. Проверьте SHA-256 и строку баннера
+   `Linux version ...` внутри образа.
+
+3. **Подготовьте входные данные.** Образ ядра держите вне git (например, в
+   `.tmp/port/`); при желании добавьте дамп `/proc/kallsyms` с устройства. Если
+   у ИИ нет доступа к терминалу, загрузите архив проекта вместе с образом.
+
+4. **Попросите ИИ вывести порт.** Вставьте промт ниже без изменений. Он требует
+   новый target-заголовок, таблицу доказательств с адресами и дизассемблером и
+   явный список непроверенных мест вместо угаданных чисел.
+
+5. **Сначала проверьте только чтение.** Просмотрите diff и соберите
+   вспомогательные бинарники; запустите `samptest` и `stackprobe` из shell
+   Shizuku (uid 2000) и сравните KASLR slide, утечку `current` и геометрию
+   стека с выведенными константами. Переходить к записи в память ядра можно
+   только если read-only пробы совпали, один раз за загрузку и на своём
+   устройстве.
+
+### Промт для ИИ-ассистента
+
+Промт на английском — его можно вставить как есть.
+
+```text
+You are a kernel security research assistant helping port the GhostLock Pipa
+profile (pipa/target_pipa.h) to a different firmware build of the same
+Xiaomi Pad 6 (pipa, SM8250-AC). Work only with the operator's own device and
+the exact firmware image matching it. Use the tools available to you (shell,
+adb, llvm-objdump, vmlinux-to-elf, Python, repository sources). If an input is
+missing, state exactly what is needed; never invent addresses or offsets.
+
+Inputs:
+- the repository: pipa/target_pipa.h, pipa/gl12_pipa.c, pipa/samptest.c,
+  pipa/stackprobe_pipa.c, pipa/lkm/, the Android app and build scripts;
+- the kernel Image from the boot partition of the exact OTA installed on the
+  device (decompress to raw arm64 Image if wrapped);
+- the device connected over adb, and optionally its /proc/kallsyms dump.
+
+Tasks:
+1. Provenance. Read from the device: uname -a, /proc/version,
+   ro.build.display.id, ro.build.version.incremental, ro.product.device.
+   Compute SHA-256 of the kernel Image and check that its Linux version banner
+   matches the device (release, build version and build timestamp). Do not
+   reuse the RU OS2.0.6.0.UMZRUXM numbers unless the image matches that build.
+2. Symbols. Convert the Image to ELF (vmlinux-to-elf), determine the _text
+   base, and compute image-relative offsets (symbol address minus _text) for
+   every symbol used by pipa/target_pipa.h: init_task, init_cred,
+   sysctl_perf_event_paranoid, selinux_state, randomize_va_space,
+   init_thread_union, __arm64_sys_sched_setscheduler, kallsyms_lookup_name and
+   __schedule. Show symbol, address, offset and how each was obtained.
+3. Layout and stack geometry. From disassembly of this exact Image verify the
+   task_struct offsets used by the write chain (cred, prio, pi_lock,
+   pi_waiters, pi_blocked_on), the rt_mutex_waiter fields, and the stack depths
+   along the futex/rt_mutex and do_ip_setsockopt paths. Recompute WAITER_DEPTH,
+   STAMP_DEPTH and STAMP_OFF(f), citing the instructions that prove each value.
+4. Implementation. If the build differs, add a new profile
+   pipa/target_<build>.h (keep target_pipa.h as the original RU profile), add
+   a compile-time selector in gl12_pipa.c and the build scripts, and adjust the
+   Android app or documentation only where the build requires it. Keep
+   -ffile-prefix-map and the existing module build flow intact.
+5. Validation plan. Describe how to validate read-only on the device first:
+   build the helper binaries, run samptest and stackprobe in the Shizuku
+   shell (uid 2000), and check the KASLR slide, current leak and stack
+   geometry against the derived constants before any write stage. Assume a
+   wrong offset can cause a kernel panic or reboot; the exploit must never be
+   run twice in one boot.
+6. Report. Return an evidence table (symbol, address, offset, source),
+   disassembly excerpts, the changed files/diff, exact validation commands and
+   results, and an explicit list of unverified assumptions. Do not claim the
+   port works until the on-device read-only checks pass.
+```
+
 ## Ограничения
 
 * Работает только на Xiaomi Pad 6 (`pipa`) с HyperOS `OS2.0.6.0.UMZRUXM`
