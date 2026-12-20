@@ -420,6 +420,25 @@ Os arquivos extraídos em `/data/local/tmp/ghostlock` e `/data/local/tmp/gl12.lo
 podem ser removidos do shell após reiniciar. O SukiSU Nova pode ser desinstalado
 como um app normal; arquivos em `/data/adb` são inertes sem o módulo carregado.
 
+## Proveniência e projetos upstream
+
+O GhostLock Pipa combina e adapta projetos upstream independentes. A linhagem de derivação do port do exploit é:
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| Projeto upstream | Referência | Papel neste repositório | Licença |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | PoC original para Linux 6.x; origem da técnica de exploração | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | primeiro port do exploit para Linux 4.19 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | rota do canal lateral perf e adaptação do SukiSU para 4.19 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | upstream direto do port do exploit para `pipa` (`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | fontes do módulo de kernel, `ksud` e APK do gerenciador | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | upstream da parte de kernel do SukiSU | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | cabeçalhos SELinux usados ao recompilar o módulo | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | API do Shizuku e `ShizukuProvider` usados pelo app Android | Apache-2.0 |
+
+O kernel alvo Linux 4.19.157 e seus kheaders do dispositivo são GPL-2.0; portanto o módulo de kernel combinado é distribuído sob GPL-2.0, enquanto as partes do SukiSU-Nova mantêm GPL-3.0-or-later. O inventário completo de componentes e as notas de licença estão em [NOTICE](NOTICE).
+
 ## Licença
 
 GPL-2.0 — consulte [LICENSE](LICENSE). O inventário de componentes, os projetos

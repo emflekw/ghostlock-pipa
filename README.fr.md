@@ -422,6 +422,25 @@ Les fichiers déposés dans `/data/local/tmp/ghostlock` et
 redémarrage. SukiSU Nova se désinstalle comme une appli normale ; les fichiers
 sous `/data/adb` sont inertes sans le module chargé.
 
+## Provenance et projets amont
+
+GhostLock Pipa combine et adapte des projets amont indépendants. La lignée de dérivation du port de l'exploit est :
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| Projet amont | Référence | Rôle dans ce dépôt | Licence |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | PoC original pour Linux 6.x ; origine de la technique d'exploitation | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | premier port de l'exploit vers Linux 4.19 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | voie du canal latéral perf et adaptation SukiSU pour 4.19 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | amont direct du port de l'exploit `pipa` (`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | sources du module noyau, `ksud` et APK du gestionnaire | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | amont de la partie noyau de SukiSU | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | en-têtes SELinux utilisés pour recompiler le module | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | API Shizuku et `ShizukuProvider` utilisés par l'appli Android | Apache-2.0 |
+
+Le noyau cible Linux 4.19.157 et ses kheaders d'appareil sont sous GPL-2.0 ; le module noyau combiné est donc distribué sous GPL-2.0, tandis que les parties SukiSU-Nova conservent GPL-3.0-or-later. L'inventaire complet des composants et les notes de licence figurent dans [NOTICE](NOTICE).
+
 ## Licence
 
 GPL-2.0 — voir [LICENSE](LICENSE). L'inventaire des composants, les projets

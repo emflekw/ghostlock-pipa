@@ -409,6 +409,25 @@ adb uninstall cn.yojigen.ghostlock.pipa
 배치된 파일을 제거할 수 있습니다. SukiSU Nova는 일반 앱처럼 제거할 수 있으며,
 `/data/adb` 아래의 파일은 로드된 모듈 없이는 아무 효과가 없습니다.
 
+## 출처 및 업스트림 프로젝트
+
+GhostLock Pipa는 독립적인 업스트림 프로젝트를 결합하고 개작합니다. 익스플로이트 포팅의 파생 계보는 다음과 같습니다:
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| 업스트림 프로젝트 | 링크 | 이 저장소에서의 역할 | 라이선스 |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | Linux 6.x용 원본 PoC; 익스플로이트 기법의 기원 | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | 익스플로이트의 Linux 4.19 최초 포팅 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | 4.19용 perf 부채널 경로와 SukiSU 적응 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | `pipa` 익스플로이트 포팅의 직접 업스트림(`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | 커널 모듈 소스, `ksud`, 관리자 APK | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | SukiSU 커널 부분의 업스트림 | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | 모듈 재빌드에 쓰이는 SELinux 헤더 | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Android 앱이 사용하는 Shizuku API와 `ShizukuProvider` | Apache-2.0 |
+
+대상 Linux 4.19.157 커널과 기기의 kheaders는 GPL-2.0입니다. 따라서 결합된 커널 모듈은 GPL-2.0으로 배포되며, SukiSU-Nova 부분은 GPL-3.0-or-later를 유지합니다. 전체 구성요소 목록과 라이선스 고지는 [NOTICE](NOTICE)에 있습니다.
+
 ## 라이선스
 
 GPL-2.0 — [LICENSE](LICENSE)를 참조하세요. 구성 요소 목록, 업스트림 프로젝트

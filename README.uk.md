@@ -409,6 +409,25 @@ adb uninstall cn.yojigen.ghostlock.pipa
 з shell після перезавантаження. SukiSU Nova видаляється як звичайний застосунок;
 файли під `/data/adb` інертні без завантаженого модуля.
 
+## Походження та upstream-проєкти
+
+GhostLock Pipa поєднує й адаптує незалежні upstream-проєкти. Лінія походження порту експлойта така:
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| Upstream-проєкт | Посилання | Роль у цьому репозиторії | Ліцензія |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | оригінальний PoC для Linux 6.x; джерело техніки експлуатації | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | перший порт експлойта на Linux 4.19 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | маршрут perf-побічного каналу й адаптація SukiSU для 4.19 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | безпосередній upstream порту експлойта для `pipa` (`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | вихідники модуля ядра, `ksud` і APK менеджера | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | upstream ядерної частини SukiSU | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | заголовки SELinux для перезбирання модуля | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Shizuku API і `ShizukuProvider` для Android-застосунку | Apache-2.0 |
+
+Цільове ядро Linux 4.19.157 і kheaders пристрою мають ліцензію GPL-2.0; тому скомбінований модуль ядра поширюється під GPL-2.0, тоді як частини SukiSU-Nova зберігають GPL-3.0-or-later. Повний перелік компонентів і нотатки про ліцензії — у [NOTICE](NOTICE).
+
 ## Ліцензія
 
 GPL-2.0 — див. [LICENSE](LICENSE). Перелік компонентів, upstream-проєкти та їхні

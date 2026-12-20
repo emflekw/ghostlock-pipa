@@ -411,6 +411,25 @@ adb uninstall cn.yojigen.ghostlock.pipa
 можно удалить из shell после перезагрузки. SukiSU Nova удаляется как обычное
 приложение; файлы в `/data/adb` без загруженного модуля не действуют.
 
+## Происхождение и upstream-проекты
+
+GhostLock Pipa объединяет и адаптирует независимые upstream-проекты. Линия происхождения порта эксплойта такова:
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| Upstream-проект | Ссылка | Роль в этом репозитории | Лицензия |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | исходный PoC для Linux 6.x; источник техники эксплуатации | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | первый порт эксплойта на Linux 4.19 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | маршрут perf-побочного канала и адаптация SukiSU для 4.19 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | непосредственный upstream порта эксплойта для `pipa` (`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | исходники модуля ядра, `ksud` и APK менеджера | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | upstream ядерной части SukiSU | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | заголовки SELinux для пересборки модуля | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Shizuku API и `ShizukuProvider` для Android-приложения | Apache-2.0 |
+
+Целевое ядро Linux 4.19.157 и его kheaders устройства распространяются под GPL-2.0; поэтому объединённый модуль ядра распространяется под GPL-2.0, а части SukiSU-Nova сохраняют GPL-3.0-or-later. Полный перечень компонентов и примечания о лицензиях — в [NOTICE](NOTICE).
+
 ## Лицензия
 
 GPL-2.0 — см. [LICENSE](LICENSE). Состав компонентов, upstream-проекты и их

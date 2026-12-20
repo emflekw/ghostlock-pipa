@@ -388,6 +388,25 @@ adb uninstall cn.yojigen.ghostlock.pipa
 重启后从 shell 中删除。SukiSU Nova 可以像普通应用一样卸载；在没有加载模块的
 情况下，`/data/adb` 下的文件不会起作用。
 
+## 来源与上游项目
+
+GhostLock Pipa 组合并改编了多个独立的上游项目。漏洞利用移植的衍生谱系如下：
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| 上游项目 | 链接 | 在本仓库中的作用 | 许可证 |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | Linux 6.x 的原始 PoC；利用技术的源头 | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | 漏洞利用向 Linux 4.19 的首次移植 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | 4.19 的 perf 侧信道路径与 SukiSU 适配 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | `pipa` 漏洞利用移植的直接上游（`tools/alioth/exploit/gl12.c`） | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | 内核模块源码、`ksud` 和管理器 APK | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | SukiSU 内核部分的上游 | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | 重建模块时使用的 SELinux 头文件 | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Android 应用使用的 Shizuku API 和 `ShizukuProvider` | Apache-2.0 |
+
+目标 Linux 4.19.157 内核及其设备 kheaders 采用 GPL-2.0；因此组合后的内核模块以 GPL-2.0 分发，而 SukiSU-Nova 部分保留 GPL-3.0-or-later。完整组件清单和许可说明见 [NOTICE](NOTICE)。
+
 ## 许可证
 
 GPL-2.0 —— 参见 [LICENSE](LICENSE)。组件清单、上游项目及其许可证列在

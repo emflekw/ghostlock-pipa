@@ -412,6 +412,25 @@ can be removed from the shell after reboot. SukiSU Nova can be uninstalled
 like a regular app; files under `/data/adb` are inert without the loaded
 module.
 
+## Provenance and upstream projects
+
+GhostLock Pipa combines and adapts independent upstream projects. The derivation lineage of the exploit port is:
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| Upstream project | Reference | Role in this repository | License |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | original PoC for Linux 6.x; origin of the exploitation technique | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | first port of the exploit to Linux 4.19 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | perf side-channel route and SukiSU adaptation for 4.19 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | direct upstream of the `pipa` exploit port (`tools/alioth/exploit/gl12.c`) | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | kernel module sources, `ksud` and manager APK | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | upstream of the SukiSU kernel portion | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | SELinux headers used when rebuilding the module | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Shizuku API and `ShizukuProvider` used by the Android app | Apache-2.0 |
+
+The target Linux 4.19.157 kernel and its device kheaders are GPL-2.0; the combined kernel module is therefore distributed under GPL-2.0, while the SukiSU-Nova portions retain GPL-3.0-or-later. The complete component inventory and license notes are in [NOTICE](NOTICE).
+
 ## License
 
 GPL-2.0 — see [LICENSE](LICENSE). Component inventory, upstream projects and

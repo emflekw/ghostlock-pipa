@@ -428,6 +428,25 @@ adb uninstall cn.yojigen.ghostlock.pipa
 してアンインストールできます。`/data/adb` の下のファイルは、モジュールが
 ロードされていなければ無効です。
 
+## 出典と上流プロジェクト
+
+GhostLock Pipa は独立した上流プロジェクトを組み合わせて改変しています。エクスプロイト移植の派生系統は次のとおりです：
+
+`IonStack/CVE-2026-43499` → `ccp-p/ghostlock-cve-2026-43499-4.19-k40` → `Repobor/ghostlock-cve-2026-43499-4.19-thyme` → `mouyase/ghostlock-cve-2026-43499-4.19-alioth` → `pipa/gl12_pipa.c`
+
+| 上流プロジェクト | リンク | このリポジトリでの役割 | ライセンス |
+| --- | --- | --- | --- |
+| IonStack/CVE-2026-43499 | [repository](https://github.com/IonStack/CVE-2026-43499) | Linux 6.x 向けのオリジナル PoC。エクスプロイト手法の起源 | Apache-2.0 |
+| ccp-p/ghostlock-cve-2026-43499-4.19-k40 | [repository](https://github.com/ccp-p/ghostlock-cve-2026-43499-4.19-k40) | エクスプロイトの Linux 4.19 への最初の移植 | Apache-2.0 |
+| Repobor/ghostlock-cve-2026-43499-4.19-thyme | [repository](https://github.com/Repobor/ghostlock-cve-2026-43499-4.19-thyme) | 4.19 向けの perf サイドチャネル経路と SukiSU の適応 | GPL-2.0 |
+| mouyase/ghostlock-cve-2026-43499-4.19-alioth | [repository](https://github.com/mouyase/ghostlock-cve-2026-43499-4.19-alioth) | `pipa` へのエクスプロイト移植の直接の上流（`tools/alioth/exploit/gl12.c`） | GPL-2.0 |
+| SukiSU-Nova/SukiSU-Nova (`v3.0.0`) | [repository](https://github.com/SukiSU-Nova/SukiSU-Nova) | カーネルモジュールのソース、`ksud`、マネージャー APK | GPL-3.0-or-later |
+| tiann/KernelSU | [repository](https://github.com/tiann/KernelSU) | SukiSU カーネル部分の上流 | GPL-2.0 (kernel portion) |
+| aosp-mirror/kernel_common (`deprecated/android-4.19-stable`) | [repository](https://github.com/aosp-mirror/kernel_common) | モジュール再ビルド時に使う SELinux ヘッダー | GPL-2.0 |
+| RikkaApps/Shizuku-API (`13.1.5`) | [repository](https://github.com/RikkaApps/Shizuku-API) | Android アプリが使う Shizuku API と `ShizukuProvider` | Apache-2.0 |
+
+対象の Linux 4.19.157 カーネルと端末の kheaders は GPL-2.0 です。したがって結合されたカーネルモジュールは GPL-2.0 で配布され、SukiSU-Nova の部分は GPL-3.0-or-later を保持します。コンポーネント一覧とライセンス注記は [NOTICE](NOTICE) にあります。
+
 ## ライセンス
 
 GPL-2.0 — [LICENSE](LICENSE) を参照してください。コンポーネントの一覧、
