@@ -1,14 +1,12 @@
 # GhostLock Pipa
 
-[English](README.md) · **Русский**
+[English](README.md) · **Русский** · [简体中文](README.zh-CN.md)
 
-> Сделано по приколу и vibe-coded на **DeepSeek V4.1 Flash**.
+> Сделано по приколу и навайбкожено с **DeepSeek V4.1 Flash**. Не воспринимайте слишком серьёзно 🙂
 
 ![vibe coded](https://img.shields.io/badge/vibe--coded-DeepSeek%20V4.1%20Flash-blueviolet)
-![License](https://img.shields.io/badge/license-GPL--2.0-blue)
-![Android](https://img.shields.io/badge/Android-14-3DDC84?logo=android&logoColor=white)
-![Kernel](https://img.shields.io/badge/kernel-4.19.157--perf-informational)
-![Device](https://img.shields.io/badge/device-Xiaomi%20Pad%206%20(pipa)-ff6900)
+
+![License](https://img.shields.io/badge/license-GPL--2.0-blue) ![Android](https://img.shields.io/badge/Android-14-3DDC84?logo=android&logoColor=white) ![Kernel](https://img.shields.io/badge/kernel-4.19.157--perf-informational) ![Device](https://img.shields.io/badge/device-Xiaomi%20Pad%206%20(pipa)-ff6900)
 
 **GhostLock Pipa** даёт временный root на **Xiaomi Pad 6 (`pipa`)** под
 HyperOS `OS2.0.6.0.UMZRUXM` (Android 14, ядро
@@ -413,7 +411,7 @@ adb uninstall cn.yojigen.ghostlock.pipa
 можно удалить из shell после перезагрузки. SukiSU Nova удаляется как обычное
 приложение; файлы в `/data/adb` без загруженного модуля не действуют.
 
-## Лицензия и провенанс
+## Лицензия
 
 GPL-2.0 — см. [LICENSE](LICENSE). Состав компонентов, upstream-проекты и их
 лицензии перечислены в [NOTICE](NOTICE).
